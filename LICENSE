@@ -1,0 +1,45 @@
+MIT License
+
+Copyright (c) 2026 Rafael Ayala
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------------------------------------------
+
+The MIT License above covers the source code (src/), the scripts (scripts/)
+and the files in verification/ and examples/. The data files in data/ are
+licensed separately under CC-BY-4.0; see data/LICENSE.txt. The manuscript in
+paper/ is not covered by either license.
+
+Third-party and historical materials
+
+The row program that evaluates table rows is scalar.cpp from
+https://github.com/LimLi0930/posets-and-topologies-21, commit
+c63d5524fa11747b159c3024415f9ebb3d6d209e. It is not distributed here and is
+not covered by the license above. The script scripts/build_solver.sh
+downloads it. The file src/make_shm.py describes changes to that program as
+text replacements and therefore quotes short fragments of it. The value of
+P(21) in data/poset_counts.txt is the one published in that repository.
+
+The file data/d_histograms.txt is from Rafael Ayala's posets-and-topologies-19,
+commit 704b5eab45ded166ed8fbfa4ed3de81b5eed5ee5. Its original license is
+reproduced verbatim in data/licenses/P19-DATA.txt. The columns of
+data/moments.csv for at most fifteen points are computed from that file, and
+the entries G(16,k) for k <= 4 and G(17,3) are from the 19-point and 20-point
+deposits.

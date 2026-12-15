@@ -1,0 +1,36 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.385cm,y=0.058cm,font=\scriptsize,
+  prev/.style={draw=blue!60!black,fill=blue!15},
+  wheel/.style={draw=green!45!black,fill=green!19},
+  new/.style={draw=black,fill=orange!78},
+  hist/.style={draw=gray!60,fill=gray!14}]
+  \foreach \y in {10,20,30,40,50} {
+    \draw[gray!40] (0.3,\y)--(22.9,\y);
+    \node[left] at (0.3,\y) {$\y$};}
+  \draw[->] (0.3,0)--(23.6,0) node[right] {$k$};
+  \draw[->] (0.3,0)--(0.3,58);
+  \node[anchor=south west] at (-0.4,58.5) {digits of $L(22,k)$};
+  \foreach \k/\d/\s in {1/48/prev,2/49/prev,3/49/wheel,4/50/wheel,5/50/wheel,6/50/new,7/49/hist,8/49/hist,9/48/hist,10/47/hist,11/46/hist,12/44/hist,13/42/hist,14/40/hist,15/38/hist,16/34/hist,17/31/hist,18/26/hist,19/21/hist,20/15/hist,21/8/hist,22/1/hist} {
+    \filldraw[\s] (\k-0.36,0) rectangle (\k+0.36,\d);
+    \node[below] at (\k,0) {$\k$};}
+  \begin{scope}[shift={(26.2,46)}]
+    \filldraw[prev] (0,0) rectangle (0.9,-4.4);
+    \node[anchor=west] at (1.2,-2.2) {multiples of $P(21)$};
+    \filldraw[wheel] (0,-9) rectangle (0.9,-13.4);
+    \node[anchor=west] at (1.2,-11.2) {two, three or four incomparable points};
+    \filldraw[new] (0,-18) rectangle (0.9,-22.4);
+    \node[anchor=west] at (1.2,-20.2) {five incomparable points};
+    \filldraw[hist] (0,-27) rectangle (0.9,-31.4);
+    \node[anchor=west] at (1.2,-29.2) {ideal counts on at most $15$ points};
+  \end{scope}
+\end{tikzpicture}
+\caption{The posets on twenty-two points by their number $k$ of minimal
+points. The height of a bar is the number of decimal digits of $L(22,k)$.
+The two blue layers follow from $P(21)$ by~\eqref{eq:one}
+and~\eqref{eq:two}. The gray layers follow from the posets on at most
+fifteen points by~\eqref{eq:peel}. The green and orange layers need the
+totals $A_2(21),\ldots,A_5(21)$ of incomparable points on twenty-one points.
+They contain most of the posets.}
+\label{fig:sources}
+\end{figure}

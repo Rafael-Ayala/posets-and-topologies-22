@@ -1,0 +1,1145 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[labelfont=bf,font=small]{caption}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+
+% Keep an illustration with the paragraph that first introduces it.
+\newenvironment{illustration}
+  {\par\smallskip\noindent\begin{minipage}{\linewidth}\setlength{\intextsep}{8pt}}
+  {\end{minipage}\par}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Ptwentytwo}{71{,}555{,}924{,}581{,}522{,}336{,}649{,}448{,}907{,}874{,}459{,}537{,}213{,}444{,}374{,}743{,}303}
+\newcommand{\Ttwentytwo}{74{,}185{,}407{,}413{,}107{,}857{,}526{,}886{,}872{,}764{,}874{,}547{,}923{,}913{,}665{,}447{,}071}
+\newcommand{\topoffset}{2{,}629{,}482{,}831{,}585{,}520{,}877{,}437{,}964{,}890{,}415{,}010{,}710{,}469{,}290{,}703{,}768}
+
+\title{\bf The number of labeled partial orders and topologies on 22 points}
+\author{Rafael Ayala\thanks{\texttt{rayala@us.es}}\\
+{\small Department of Computer Science and Artificial Intelligence, Universidad de Sevilla, Seville, Spain}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The number of labeled partial orders, or equivalently labeled $T_0$ topologies,
+on a set of twenty-two points is
+\[
+  P(22)=\Ptwentytwo.
+\]
+The Stirling transform gives
+\[
+  T(22)=\Ttwentytwo
+\]
+labeled topologies in all.
+We count the partially ordered sets (posets) on twenty-two points according
+to their number of minimal points, those with no point strictly below them.
+One or two minimal points require only $P(21)$, recently determined by
+Li. Seven or more require sums over posets on at most fifteen points, known
+from our computation for nineteen points. The cases of three, four, five
+and six minimal points remain. They correspond to choosing a poset on
+twenty-one points together with two, three, four or five of its points, no
+two of which are comparable. As in Li's computation, we fix two incomparable
+points and sort the other nineteen into seven classes according to how they
+compare with each of the two. A table with one entry for each choice of class
+sizes then gives the totals for two, three and four incomparable points. For
+five points we show that the number of such sets in any poset is a sum of
+terms attached to single points and to incomparable pairs. The same table
+therefore also gives the case of six minimal points, which would otherwise
+need a new sum over posets on sixteen points. The table has $14{,}524$
+distinct entries. We computed $14{,}256$ of them directly, most of them in
+more than one way. The other $268$ come from identities that express them
+through smaller tables or through other entries. We
+check $P(22)$ against congruences obtained from counts on fewer points and
+from posets fixed by specified permutations. Evaluating three new sums over
+posets on sixteen, seventeen and eighteen points with the same program, we
+also recover $P(21)$ from the Ern\'e--Stege formula.
+\end{abstract}
+
+\section{Introduction}
+
+A topology on a finite set $X$ is a family of subsets of $X$, called
+\emph{open}, that contains $\varnothing$ and $X$ and contains the union and
+the intersection of any two of its members. On $X=\{a,b\}$ there are four
+topologies. Both singletons can be open, only $\{a\}$, only $\{b\}$, or
+neither. In the first three, some open set contains one of the two points
+and not the other. Such a topology is called $T_0$. In the fourth, the two
+points belong to exactly the same open sets.
+
+A $T_0$ topology on a finite set is the same thing as a partial order on its
+points. Given the topology, put $x\le y$ when every open set containing $y$
+also contains $x$. Given the order, the open sets are the subsets that are
+\emph{downward closed}. Such a subset contains, with each of its points, every
+point below it. For example, the topology
+$\{\varnothing,\{a\},\{a,b\}\}$ corresponds to the order $a<b$. The subset
+$\{b\}$ is not downward closed, since it omits $a$. A set with a partial
+order is called a \emph{partially ordered set}, or \emph{poset}.
+
+In a topology that is not $T_0$, the points fall into blocks of points that
+no open set separates. The blocks themselves carry a $T_0$ topology, hence
+a partial order. Conversely, a partition of the points into blocks and a
+partial order on the blocks determine the topology. Write $P(k)$ for the number of
+partial orders on $k$ labeled points and $S(n,k)$ for the number of
+partitions of $n$ labeled points into $k$ nonempty blocks. The number $T(n)$
+of topologies on $n$ labeled points is then
+\begin{equation}\label{eq:stirling}
+ T(n)=\sum_{k=0}^n S(n,k)P(k).
+\end{equation}
+On two points, the partition into two singletons gives the $P(2)=3$
+topologies that come from partial orders, and the partition into one block
+gives the fourth. The sequences $P(n)$ and $T(n)$ are \texttt{A001035} and
+\texttt{A000798}, respectively~\cite{OEIS}. Since $S(n,n)=1$, the count
+$P(n)$ is the only new term needed for $T(n)$ once the smaller counts are
+known. Our earlier papers~\cite{Ayala19,Ayala20} develop these
+correspondences in more detail.
+
+Ern\'e and Stege~\cite{ErneStege} related the labeled counts to sums over
+smaller posets. Heitzig and Reinhold~\cite{HeitzigReinhold} and Brinkmann
+and McKay~\cite{BrinkmannMcKay} generated the unlabeled posets on fourteen
+and on sixteen points, which gave the labeled counts through eighteen.
+We obtained $P(19)$ by inserting a single point into the posets on fifteen
+points~\cite{Ayala19}, and $P(20)$ by prescribing two or more minimal points
+above posets on at most fifteen points~\cite{Ayala20}. Jo~\cite{Jo20} found
+$P(20)$ independently by a different method. Li~\cite{Li21} then determined
+$P(21)$ with a method that does not generate unlabeled posets at all. It
+counts the posets on twenty points that contain a given pair of incomparable
+points, separately for each way the other eighteen points can be compared
+with that pair.
+
+Here we determine $P(22)$ and $T(22)$. The computation follows the outline
+of Li's. A point of a poset is \emph{minimal} if no point lies strictly
+below it. We count the posets on twenty-two points separately for each
+number $k$ of minimal points. For example, of the $19$ posets on three
+points, nine have one minimal point, nine have two, and the single poset
+with no comparisons has three. For $k=1$ and $k=2$ the count is a multiple
+of $P(21)$. For $k\ge7$ it follows from the numbers of downward closed
+subsets of the posets on at most fifteen points, which our nineteen-point
+computation recorded~\cite{data19}. The four cases $k=3,4,5,6$ are the
+work of this paper.
+
+A correspondence used in~\cite{Li21} turns these four cases into counts on
+twenty-one points. The posets on $n+1$ points with $k+1$ prescribed minimal
+points, and no others, are as numerous as the posets on $n$ points in which
+$k$ prescribed points are pairwise incomparable. We therefore need, over all
+posets on twenty-one points, the total numbers of sets of two, three, four
+and five pairwise incomparable points. Three of these totals have known
+expressions in terms of a single table. Take an ordered pair $(x,y)$ of
+incomparable points. Any other point lies below, above or beside $x$, and
+likewise for $y$. A point cannot lie below one of them and above the other.
+This leaves seven possibilities, and the other nineteen points are sorted
+into seven classes accordingly. A table entry is the number of posets with
+a fixed assignment of the nineteen points to classes of given sizes.
+Summing the entries with suitable weights counts the incomparable pairs,
+triples and quadruples~\cite{Li21}.
+
+For twenty-one points the computation of~\cite{Li21} needed only these
+three totals, because the case of six minimal points was still covered by
+posets on fifteen points. At twenty-two points it is not. It would need
+the sum of $d(Q)^6$ over the posets $Q$ on sixteen points, where $d(Q)$ is
+the number of downward closed subsets of $Q$. We avoid this sum.
+Section~\ref{sec:five} shows that the number of sets of five pairwise
+incomparable points of any poset can be written as a sum of terms, each of
+which depends on one point or on one incomparable pair. Only the numbers of
+points below and above them enter. The table of classes contains this
+information, so the same table gives the fourth total as well.
+
+The table for nineteen points has $14{,}524$ distinct entries. Each is
+evaluated by the program of~\cite{Li21}, which deletes one point at a time
+and remembers the smaller problems it has already solved. Our contribution
+to this part is the organization of the work. Entries are solved whole, the
+entries with the same number of points beside both $x$ and $y$ are solved
+together, several processes share one store of solved problems, and a
+single hard entry can be divided among processes.
+Section~\ref{sec:computation} describes these steps and
+Section~\ref{sec:validation} the checks. Among the checks, the same program
+evaluates three sums of powers of $d(Q)$ on sixteen, seventeen and eighteen
+points. With them the Ern\'e--Stege formula reproduces $P(21)$ without
+using any table of classes.
+
+\section{Method}\label{sec:method}
+
+\subsection{Counting by the number of minimal points}\label{sec:layers}
+
+Let $L(n,k)$ be the number of posets on $n$ labeled points with exactly $k$
+minimal points. Every nonempty finite poset has at least one minimal point,
+so
+\begin{equation}\label{eq:layers}
+ P(n)=\sum_{k=1}^{n}L(n,k).
+\end{equation}
+
+\begin{illustration}
+Figure~\ref{fig:layers} sorts the $19$ posets on three points in this way.
+
+\input{figures/layers}
+\end{illustration}
+
+Two of the layers are easy. If $x$ is the only minimal point, then $x$ lies
+below every other point. Indeed, descending from any point must end at a
+point with nothing below it, and $x$ is the only such point. The order on the
+other $n-1$ points is arbitrary, and there are $n$ choices for $x$. Hence
+\begin{equation}\label{eq:one}
+ L(n,1)=n\,P(n-1).
+\end{equation}
+On three points this gives $3\cdot P(2)=9$. The second layer has an equally
+simple form,
+\begin{equation}\label{eq:two}
+ L(n,2)=\binom n2 P(n-1),
+\end{equation}
+which gives $3\cdot3=9$ on three points. It is the case $k=1$ of the
+correspondence in the next subsection.
+
+At the other end, a count from our previous paper applies. Let $d(Q)$
+denote the number of downward closed subsets, or \emph{ideals}, of a poset
+$Q$, and let
+\begin{equation}\label{eq:moment}
+ G(m,k)=\sum_{Q\text{ on }[m]}d(Q)^k .
+\end{equation}
+Fix $k$ of the $n$ points and require them to be minimal. Other points may
+be minimal too. The order on the other $m=n-k$ points is some poset $Q$. A
+prescribed point is determined by the set of points above it. If it lies below
+$a$, it lies below every point above $a$, so this set is closed upwards in
+$Q$. Any upward closed subset can occur, and its complement is an ideal, so
+each prescribed point has $d(Q)$ choices. The $k$ choices are independent.
+Thus there are $G(n-k,k)$ posets on $n$ points in which $k$ given points
+are minimal~\cite{Ayala20}.
+
+Summing over the $\binom nk$ choices of the $k$ points counts a poset with
+exactly $j$ minimal points once for each $k$-element subset of its minimal
+points, that is, $\binom jk$ times. Therefore
+\begin{equation}\label{eq:top}
+ \binom nk G(n-k,k)=\sum_{j=k}^{n}\binom jk L(n,j).
+\end{equation}
+Starting at $k=n$ and going down, each equation gives one new layer,
+\begin{equation}\label{eq:peel}
+ L(n,k)=\binom nk G(n-k,k)-\sum_{j=k+1}^{n}\binom jk L(n,j).
+\end{equation}
+For example, on three points $L(3,3)=G(0,3)=1$. Next, $G(1,2)=2^2=4$,
+since the one-point poset has two ideals. Equation~\eqref{eq:peel} gives
+$L(3,2)=3\cdot4-3\cdot1=9$.
+
+For $m\le15$ the histograms from our nineteen-point
+computation~\cite{data19} list the number of labeled $m$-point posets with
+each value of $d$, so every $G(m,k)$ with $m\le15$ is available. On
+twenty-two points this covers the layers with $n-k\le15$, that is,
+$k\ge7$. The layers $k=3,4,5,6$ would require $G(19,3)$, $G(18,4)$,
+$G(17,5)$ and $G(16,6)$.
+
+\begin{illustration}
+Figure~\ref{fig:sources} shows where each of the twenty-two layers comes
+from.
+
+\input{figures/sources}
+\end{illustration}
+
+\subsection{Minimal points and incomparable points}\label{sec:bijection}
+
+Two points of a poset are \emph{incomparable} if neither lies below the
+other. An \emph{antichain} is a set of pairwise incomparable points. Let
+$A_k(n)$ be the number of ways to choose a poset on $n$ labeled points and
+an antichain of $k$ of its points. For example, $A_0(n)=P(n)$ and
+$A_1(n)=nP(n)$, since the empty set and every single point are antichains.
+On two points, only the poset without comparisons has an antichain of size
+two, so $A_2(2)=1$.
+
+\begin{proposition}[\cite{Li21}]\label{prop:bijection}
+For $n\ge0$ and $0\le k\le n$,
+\begin{equation}\label{eq:bijection}
+ (k+1)\,L(n+1,k+1)=(n+1)\,A_k(n).
+\end{equation}
+\end{proposition}
+
+With $k=0$ this is~\eqref{eq:one}, and with $k=1$ it is~\eqref{eq:two}.
+With $n=2$ and $k=2$ it reads $3L(3,3)=3A_2(2)$, and both sides equal $3$.
+We include a short proof, because the construction is also the simplest
+instance of a step used later for the table.
+
+\begin{proof}
+Fix a set $X$ of $n+1$ points, a point $x\in X$ and a set $S$ of $k$ other
+points. We show that the posets on $X$ whose minimal points are exactly the
+points of $S\cup\{x\}$ are as numerous as the posets on $X\setminus\{x\}$
+in which $S$ is an antichain.
+
+Let $R$ be a poset on $X$ whose set of minimal points is $S\cup\{x\}$.
+Delete $x$, and let $U$ be the set of points that were above $x$. The
+remaining poset $Q$ and the set $U$ determine $R$. The set $U$ is closed
+upwards in $Q$. Its complement $I$ is an ideal of $Q$. A point of $I$ is not
+above $x$, so it is above or equal to some other minimal point of $R$, that
+is, some point of $S$. The points of $S$ themselves are in $I$ and are
+minimal there. Thus $I$ is an ideal of $Q$ whose minimal points are exactly
+the points of $S$. Conversely, given a poset $Q$ on $X\setminus\{x\}$ and such
+an ideal $I$, placing $x$ below the points outside $I$ gives a poset whose
+minimal points are $S\cup\{x\}$.
+
+The comparisons of $Q$ are of three kinds. Some are between two points of
+$I$, some between two points of $U$, and the others go from a point of $I$
+up to a point of $U$. None goes from $U$ up to $I$, because $I$ is an
+ideal. We now change only the third kind. Define $Q^*$ on the same points
+by keeping the comparisons inside $I$ and inside $U$, and putting
+\begin{equation}\label{eq:reverse}
+ u<i \ \text{ in } Q^* \quad\Longleftrightarrow\quad
+ i\not<u \ \text{ in } Q \qquad (i\in I,\ u\in U).
+\end{equation}
+In words, the comparisons across the cut are reversed, and present and
+absent are exchanged.
+
+We check that $Q^*$ is a partial order. Since all comparisons across the
+cut now go from $U$ up to $I$, no cycle can arise, and transitivity has to
+be checked only for chains that cross the cut once. Suppose $u<i$ in $Q^*$
+and $i<i'$ inside $I$. If $u<i'$ failed in $Q^*$, then $i'<u$ in $Q$,
+and with $i<i'$ this would give $i<u$ in $Q$, contrary to $u<i$ in $Q^*$.
+Suppose instead $u'<u$ inside $U$ and $u<i$ in $Q^*$. If $u'<i$ failed
+in $Q^*$, then $i<u'$ in $Q$, hence $i<u$ in $Q$, again a contradiction.
+
+In $Q^*$ the set $S$ is an antichain, because the comparisons inside $I$
+are unchanged and the points of $S$ are the minimal points of $I$. The points
+above or equal to a point of $S$ in $Q^*$ are exactly the points of $I$.
+No point of $U$ is among them, since nothing goes from $I$ up to $U$ any more.
+
+Conversely, let $Q^*$ be any poset on $X\setminus\{x\}$ in which $S$ is an
+antichain. Let $I$ consist of the points above or equal to some point of
+$S$, and let $U$ be the rest. Comparisons across the cut can only go from $U$
+up to $I$. Applying~\eqref{eq:reverse} once more, with the roles exchanged,
+gives a poset $Q$ in which $I$ is an ideal with minimal points $S$. The two
+constructions undo each other. This proves the claim.
+
+There are $\binom{n+1}{k+1}$ choices for the set of minimal points and
+$\binom nk$ choices for $S$ inside $X\setminus\{x\}$. Both counts are the same
+for every choice. Hence
+$L(n+1,k+1)/\binom{n+1}{k+1}=A_k(n)/\binom nk$, which
+is~\eqref{eq:bijection}.
+\end{proof}
+
+\begin{illustration}
+Figure~\ref{fig:bijection} carries out the construction on a poset with
+five points.
+
+\input{figures/bijection}
+\end{illustration}
+
+For twenty-two points we take $n=21$. By~\eqref{eq:bijection},
+\begin{equation}\label{eq:four}
+ L(22,3)=\tfrac{22}{3}A_2(21),\quad
+ L(22,4)=\tfrac{22}{4}A_3(21),\quad
+ L(22,5)=\tfrac{22}{5}A_4(21),\quad
+ L(22,6)=\tfrac{22}{6}A_5(21).
+\end{equation}
+For example, on four points the posets with three minimal points number
+$L(4,3)=\tfrac43A_2(3)$. The $19$ posets on three points contain $21$
+incomparable pairs in all, so $L(4,3)=28$. Together with
+$L(4,1)=4\cdot19$, $L(4,2)=6\cdot19$ and $L(4,4)=1$ this gives
+$76+114+28+1=219=P(4)$.
+
+\subsection{An incomparable pair and its seven classes}\label{sec:classes}
+
+To count incomparable pairs over all posets on $n$ points, fix two points
+$x$ and $y$ and require them to be incomparable. Let $v$ be any other
+point. It lies below $x$, above $x$, or is incomparable with $x$, and the
+same three possibilities exist for $y$. Two of the nine combinations cannot
+occur. If $v$ were below $x$ and above $y$, then $y<v<x$ would make $x$
+and $y$ comparable. The same holds with $x$ and $y$ exchanged. Seven
+combinations remain. We call them the \emph{classes} of $v$ with respect to
+$(x,y)$. The \emph{center} holds the points incomparable with both $x$ and
+$y$. The other six classes are arranged in a cycle, the \emph{rim}, in the
+order
+\begin{equation}\label{eq:rim}
+\begin{array}{lll}
+ z_0\colon\ \text{below both},& z_1\colon\ \text{below $x$ only},&
+ z_2\colon\ \text{above $y$ only},\\
+ z_3\colon\ \text{above both},& z_4\colon\ \text{above $x$ only},&
+ z_5\colon\ \text{below $y$ only}.
+\end{array}
+\end{equation}
+We also write $c$ and $z_0,\ldots,z_5$ for the numbers of points in the
+center and in the six rim classes. They add up to $n-2$.
+
+The classes of two points $v$ and $w$ restrict how $v$ and $w$ can be
+compared with each other. If $v$ is below $x$ and $w$ is above $x$, then
+$v<w$ is forced. If $v$ is below $x$ only and $w$ is below $y$ only, then
+neither $v<w$ nor $w<v$ is possible. The first would put $v$ below $y$,
+the second would put $w$ below $x$. In the remaining cases a comparison is
+possible in one direction only, unless $v$ and $w$ are in the same class,
+where both directions are possible. Going through the pairs of classes
+gives the following rules.
+\begin{itemize}
+\item Inside a class any partial order is allowed.
+\item Between classes that are neighbors on the rim, and between the center
+and any rim class, a comparison is optional and can go in one direction
+only.
+\item Between rim classes that are not neighbors, the comparison is either
+forced or impossible.
+\end{itemize}
+
+\begin{illustration}
+Figure~\ref{fig:wheel} shows the seven classes and the directions of the
+optional comparisons.
+
+\input{figures/wheel}
+\end{illustration}
+
+Fix the points $x,y$ and an assignment of the other $n-2$ points to classes
+of sizes $(c;z_0,\ldots,z_5)$. Let $W(c;z_0,\ldots,z_5)$ be the number of
+posets on the $n$ points in which $x$ and $y$ are incomparable and every
+other point lies in its assigned class. The comparisons with $x$ and $y$ are
+then prescribed, so $W$ counts the admissible orders on the other $n-2$
+points. It depends only on the seven sizes. We call the list of these
+numbers the \emph{table} for $n-2$ free points, and each number a
+\emph{row}.
+
+For example, with two free points there are six kinds of row. If both
+points are in the same class, any of the $P(2)=3$ orders on them is allowed.
+If they are in neighboring rim classes, or one is in the center and the other on
+the rim, there are two possibilities, the optional comparison or none. In
+all other cases there is one.
+
+The value of a row does not change when the six rim sizes are rotated or
+reflected~\cite{Li21}. Two of these symmetries are visible directly.
+Exchanging the names of $x$ and $y$ exchanges $z_1$ with $z_5$ and $z_2$
+with $z_4$. Reversing the whole order exchanges below and above, which moves
+each rim class to the opposite one. A rotation by one step is less obvious.
+It comes from the reversal~\eqref{eq:reverse} applied to the cut that
+separates one class from all the others, and we refer to~\cite{Li21} for
+the argument. As a result, one row has to be computed for each family of
+at most twelve rotations and reflections.
+
+The number of ways to choose the ordered pair $(x,y)$ and to distribute
+the other labels over the classes is
+\begin{equation}\label{eq:mult}
+ \mu(c;z)=\frac{n!}{c!\,z_0!\,z_1!\cdots z_5!}.
+\end{equation}
+Every poset with an ordered incomparable pair is counted in exactly one
+row. An unordered pair gives two ordered pairs, so
+\begin{equation}\label{eq:a2}
+ 2A_2(n)=\sum_{(c;z)}\mu(c;z)\,W(c;z),
+\end{equation}
+where the sum runs over all lists of seven nonnegative sizes adding up to
+$n-2$. A third point extends the pair $\{x,y\}$ to an antichain exactly
+when it lies in the center. Each antichain of three points arises from six
+ordered pairs, each time with one choice of the third point. Therefore
+\begin{equation}\label{eq:a3}
+ 6A_3(n)=\sum_{(c;z)}\mu(c;z)\,W(c;z)\,c .
+\end{equation}
+
+\begin{illustration}
+Figure~\ref{fig:table4} evaluates both sums on four points.
+
+\input{figures/table4}
+\end{illustration}
+
+For four points the center alone is not enough. Two points of the center
+are incomparable with $x$ and $y$ but may be comparable with each other.
+Li~\cite{Li21} found a weight that corrects for this using only the class
+sizes. With $a=z_0$ points below both and $g=z_3$ above both,
+\begin{equation}\label{eq:a4}
+ 12A_4(n)=\sum_{(c;z)}\mu(c;z)\,W(c;z)
+   \left[2\binom a2-ac-2ag+\binom c2\right].
+\end{equation}
+The individual terms of this sum do not count antichains of a single
+poset. The identity holds after summing over all posets. Its proof
+in~\cite{Li21} adds one auxiliary label and uses bijections of the set of
+all posets under which any chosen point becomes incomparable with all the
+others. The three sums~\eqref{eq:a2}--\eqref{eq:a4} with $n=21$ give the layers with
+three, four and five minimal points. We use them unchanged.
+
+\subsection{Five incomparable points}\label{sec:five}
+
+The layer with six minimal points needs $A_5(21)$. A weight in the style
+of~\eqref{eq:a4} would have to account for three further points. We proceed
+differently, and count the antichains of five points in one poset at a
+time.
+
+Let $P$ be a poset on $n$ points. Call a pair of points of $P$
+\emph{bad} if the two points are comparable. A set $T$ of five points is an
+antichain exactly when it contains no bad pair. To detect this, add a term
+for each set $E$ of bad pairs contained in $T$, with sign $+1$ when
+$E$ has an even number of pairs and $-1$ when it has an odd number. If $T$
+contains $t$ bad pairs, the result is
+\begin{equation}\label{eq:sieve}
+ \sum_{E}(-1)^{|E|}=\sum_{j=0}^{t}(-1)^j\binom tj=(1-1)^t ,
+\end{equation}
+which is $1$ when $t=0$ and $0$ otherwise. Summing over all $T$ counts the
+antichains.
+
+Take the poset on seven points with a single comparison $a<b$. There are
+$\binom75=21$ sets of five points. With $E=\varnothing$ each contributes
+$+1$. The only other choice is $E=\{ab\}$, which requires $a,b\in T$. The
+other three points of $T$ are then chosen among five, in $\binom53=10$ ways,
+each with sign $-1$. The result is $21-10=11$. Indeed, an antichain of five
+points consists of the five isolated points, or of four of them and one of
+$a,b$, and $1+2\cdot5=11$.
+
+When comparisons share points, most sets $E$ cancel. Take a chain
+$a<b<c$ and four isolated points, again seven points in all. There are
+three bad pairs, $ab$, $bc$ and $ac$. The sets $E=\{ab,bc\}$ and
+$E=\{ab,bc,ac\}$ involve the same three points and have opposite signs, so
+together they contribute nothing. What remains is $E=\varnothing$, the
+three single pairs, and the two sets $\{ab,ac\}$ and $\{ac,bc\}$. In
+$\{ab,ac\}$ one point lies below two others. In $\{ac,bc\}$ one point lies
+above two others. A single pair leaves three points of $T$ to choose among
+five. A set $E$ on three points leaves two points to choose among four.
+The count is
+\[
+ \binom75-3\binom53+2\binom42=21-30+12=3 ,
+\]
+which is correct. The antichains of five points are the four isolated
+points together with one of $a,b,c$.
+
+The cancellation is general. Regard a set $E$ of bad pairs as a set of
+comparisons $u<v$ of $P$. Suppose $E$ contains two comparisons that follow
+each other, $u<v$ and $v<w$. Then $uw$ is also a bad pair of $T$. Collect
+all sets $E$ that generate the same comparisons by transitivity. They share
+the comparisons that cannot be obtained from the others, and they differ
+in the comparisons that can, each of which may be present or absent. If
+there is at least one comparison of the second kind, the signs cancel
+as in~\eqref{eq:sieve}. Hence only the sets $E$ without two consecutive
+comparisons survive, each with the sign $(-1)^{|E|}$. In such a set every
+point that occurs is either the lower point of all its pairs or the upper
+point of all its pairs. We call $E$ a \emph{two-level pattern}, with its
+\emph{lower points} and its \emph{upper points}.
+
+\begin{illustration}
+Figure~\ref{fig:patterns} lists the shapes of two-level patterns on at most
+five points.
+
+\input{figures/patterns}
+\end{illustration}
+
+A two-level pattern inside a set of five points has at most five points
+that occur. Its smaller side therefore has one or two points. This is the
+reason why single points and pairs suffice. We organize the sum by the
+smaller side. When both sides have the same size, we take the lower side.
+
+Fix a set $R$ of $r$ points to be the lower points, and let the pattern
+have $b$ upper points. Every upper point must be above at least one point
+of $R$, and every point of $R$ must be used. Suppose first that we drop the
+second requirement and allow only the lower points in some subset
+$R'\subseteq R$. An upper point $w$ that is above $j\ge1$ points of $R'$
+can be joined to any nonempty set of them. The signed number of ways is
+$\sum_{i\ge1}(-1)^i\binom ji=-1$. A point above no point of $R'$ cannot be
+an upper point. Let $u(R')$ be the number of points outside $R$ that are above
+at least one point of $R'$. Choosing the $b$ upper points among them
+contributes $(-1)^b\binom{u(R')}{b}$. The remaining $5-r-b$ points of $T$
+are arbitrary points outside the pattern, and there are $\binom{n-r-b}{5-r-b}$
+ways to choose them. To require that every point of $R$ is used, we apply
+inclusion--exclusion over the subsets $R'$. The patterns with lower
+points $R$ and $b$ upper points thus contribute
+\begin{equation}\label{eq:shore}
+ \sum_{R'\subseteq R}(-1)^{r-|R'|}\,(-1)^b\binom{u(R')}{b}\binom{n-r-b}{5-r-b}.
+\end{equation}
+
+For $r=1$ and $r=2$ the dependence on $b$ can be collected into four
+functions of one variable,
+\begin{align}
+ F_1(u)&=\sum_{b=1}^{4}(-1)^b\binom{n-1-b}{4-b}\binom ub, &
+ G_1(u)&=\sum_{b=2}^{4}(-1)^b\binom{n-1-b}{4-b}\binom ub,\label{eq:f1}\\
+ F_2(u)&=(n-4)\binom u2-\binom u3, &
+ G_2(u)&=-\binom u3.\label{eq:f2}
+\end{align}
+The functions $F_r$ are used when the $r$ points are the lower side, so that
+$b\ge r$. The functions $G_r$ are used when the $r$ points are the upper side
+and the lower side is strictly larger, so that $b\ge r+1$. In the second
+case ``above'' and ``below'' are exchanged throughout.
+
+For a point $x$ write $p_x$ and $q_x$ for the numbers of points strictly
+below and strictly above $x$. For two points $x,y$ write $p_{xy}$ for the
+number of points below at least one of them and $q_{xy}$ for the number
+above at least one of them.
+
+\begin{proposition}\label{prop:five}
+Let $P$ be a poset on $n$ points. The number of antichains of five points
+of $P$ is
+\begin{equation}\label{eq:five}
+ \binom n5+\sum_{x}H(p_x,q_x)+\sum_{\{x,y\}\text{ incomparable}}J(x,y),
+\end{equation}
+where the first sum runs over the points of $P$, the second over its
+unordered incomparable pairs, and
+\begin{align}
+ H(p,q)&=F_1(q)+G_1(p)-p\,F_2(q)-q\,G_2(p),\label{eq:h}\\
+ J(x,y)&=F_2(q_{xy})-F_2(q_x)-F_2(q_y)+G_2(p_{xy})-G_2(p_x)-G_2(p_y).\label{eq:j}
+\end{align}
+\end{proposition}
+\begin{proof}
+The empty pattern contributes $\binom n5$. Consider the patterns whose
+smaller side is a single point $x$. If $x$ is the lower point,
+\eqref{eq:shore} has two terms. The term $R'=\varnothing$ vanishes, since
+no point can be an upper point. The term $R'=\{x\}$ has $u=q_x$. Summing
+over $b=1,\ldots,4$ gives $F_1(q_x)$. If $x$ is the upper point and there
+are at least two lower points, the same computation with the order
+reversed gives $G_1(p_x)$.
+
+Now let the smaller side be a pair $\{x,y\}$, first as lower points.
+In~\eqref{eq:shore} the subsets $R'=\{x,y\}$, $\{x\}$ and $\{y\}$ have signs
+$+,-,-$. If $x$ and $y$ are incomparable, the corresponding values of $u$
+are $q_{xy}$, $q_x$ and $q_y$. Summing over $b=2,3$ gives the first three
+terms of~\eqref{eq:j}. The last three terms arise in the same way when
+$\{x,y\}$ is the upper side and $b=3$.
+
+A pair of comparable points can also form one side of a pattern. The
+comparison between them is then simply not part of the pattern. Let $x<y$ be
+the lower points. The points outside the pair that are above $x$ or $y$ are
+the $q_x-1$ points above $x$ other than $y$. The same $q_x-1$ points are
+above $x$ alone, and $q_y$ points are above $y$. The three terms
+of~\eqref{eq:shore} give
+$F_2(q_x-1)-F_2(q_x-1)-F_2(q_y)=-F_2(q_y)$. Each point $y$ occurs here once
+for every point below it, which gives the term $-p_yF_2(q_y)$. When $x<y$
+are the upper points, the same argument gives $-G_2(p_x)$, once for each of
+the $q_x$ points above $x$. Adding the four contributions that depend on a
+single point gives~\eqref{eq:h}.
+\end{proof}
+
+For the poset with the single comparison $a<b$ on seven points, the only
+nonzero term besides $\binom75$ is $H(0,1)=F_1(1)=-\binom53=-10$ for the
+point $a$. For the chain $a<b<c$ with four isolated points,
+$H(0,2)=-14$ for $a$, $H(1,1)=-10$ for $b$ and $H(2,0)=6$ for $c$. All
+terms $J$ vanish, and $21-14-10+6=3$. We compared~\eqref{eq:five} with a
+direct count on every poset with at most six points and on $1{,}800$ random
+posets with seven to twelve points.
+
+The same argument works for antichains of two, three and four points,
+with $5$ replaced by the size of the antichain in~\eqref{eq:shore}. This
+gives a second way to compute $A_2$, $A_3$ and $A_4$, which we use as a
+check on~\eqref{eq:a2}--\eqref{eq:a4}. For six points the smaller side of a
+pattern can have three points, and terms attached to triples of points
+appear.
+
+It remains to add~\eqref{eq:five} over all posets on $n$ labeled points.
+The first term gives $\binom n5P(n)$. For the last term, each unordered
+incomparable pair corresponds to two ordered pairs $(x,y)$, and the
+quantities in~\eqref{eq:j} can be read from the classes
+of~\eqref{eq:rim},
+\begin{equation}\label{eq:read}
+\begin{aligned}
+ p_x&=z_0+z_1, & q_x&=z_3+z_4, & p_{xy}&=z_0+z_1+z_5,\\
+ p_y&=z_0+z_5, & q_y&=z_2+z_3, & q_{xy}&=z_2+z_3+z_4 .
+\end{aligned}
+\end{equation}
+
+The middle term of~\eqref{eq:five} is a sum over single points, and the
+table is indexed by pairs. Let $h_x=n-1-p_x-q_x$ be the number of points
+incomparable with $x$. If $h_x\ge1$, the point $x$ is the first member of
+exactly $h_x$ ordered incomparable pairs. We give each of them the share
+$H(p_x,q_x)/h_x$. In terms of the classes, $h_x=c+z_2+z_5+1$, where the
+last unit is $y$ itself. If $h_x=0$, the point $x$ is comparable with every
+other point. The poset then consists of an arbitrary poset on the $p$
+points below $x$, the point $x$, and an arbitrary poset on the $n-1-p$
+points above $x$, with everything in the first part below everything in the
+second. There are $n\binom{n-1}{p}P(p)P(n-1-p)$ such posets with a chosen
+point $x$. Altogether
+\begin{equation}\label{eq:a5}
+\begin{aligned}
+ A_5(n)={}&\binom n5P(n)
+   +\sum_{p=0}^{n-1}n\binom{n-1}{p}P(p)\,P(n-1-p)\,H(p,n-1-p)\\
+ &+\sum_{(c;z)}\mu(c;z)\,W(c;z)
+   \left[\frac{H(p_x,q_x)}{h_x}+\frac{J(x,y)}{2}\right],
+\end{aligned}
+\end{equation}
+with $p_x,q_x,h_x$ and $J(x,y)$ expressed through the class sizes as
+above. The individual terms are rational numbers, and the total is an
+integer.
+
+On six points, \eqref{eq:a5} gives $A_5(6)=378$ from the table for four free
+points, in agreement with a direct count over the $130{,}023$ posets. By
+\eqref{eq:bijection}, the posets on seven points with six minimal points
+number $\tfrac76\cdot378=441$. This is also the value of~\eqref{eq:peel}
+for $n=7$ and $k=6$, namely $7\cdot G(1,6)-7=7\cdot64-7$.
+
+\subsection{Evaluating one row}\label{sec:row}
+
+A row $W(c;z)$ counts the partial orders on $n-2$ points in which certain
+comparisons are forced, certain others are impossible, and the rest are
+optional in one or both directions, as described in
+Section~\ref{sec:classes}. The forced and impossible comparisons can be set
+aside. What has to be counted are the sets of optional comparisons that
+do not select both directions of a pair and are closed under
+transitivity. If $u<v$ and $v<w$ are selected and $u<w$ is
+optional, then $u<w$ must be selected as well.
+
+The program of~\cite{Li21} counts these sets by deleting one point at a
+time. Choose a point $v$. Decide which of its optional comparisons are
+selected, that is, which points lie below $v$ and which lie above it.
+For each decision, delete $v$. Among the other points some optional
+comparisons have now become forced, namely those from a point chosen below
+$v$ to a point chosen above $v$. Others have become impossible. The
+remaining optional comparisons form a smaller problem of the same kind.
+The count is the sum over all decisions at $v$ of the counts of the smaller
+problems. Many decisions lead to the same smaller problem, and the same
+smaller problems occur in different rows. The program stores every
+problem it has solved, in a form that does not depend on the names of the
+points, and looks each new problem up before solving it. A pair of points
+that takes part in no transitivity condition contributes a factor $2$ or
+$3$ and is removed first. When all optional comparisons lie inside a
+single class with no further conditions, the answer is a known $P(k)$.
+
+For example, take the row with one point $v$ in the center and one point
+$w$ in each of two neighboring rim classes $z_2$ and $z_3$. The
+optional comparisons are $v<w_2$, $v<w_3$ and $w_2<w_3$. Delete $v$. If
+$v$ is below neither point, or below $w_3$ only, or below both, the
+comparison $w_2<w_3$ stays optional and contributes two possibilities. If
+$v$ is below $w_2$ only, then $w_2<w_3$ would force $v<w_3$, so it has
+become impossible. The row equals $2+2+2+1=7$.
+
+\section{Computation}\label{sec:computation}
+
+\subsection{The table for nineteen points}\label{sec:table}
+
+With $n=21$ there are nineteen free points. They can be distributed over
+the seven classes in $\binom{25}{6}=177{,}100$ ways when only the sizes
+matter. Rotations and reflections of the rim reduce these to $15{,}497$
+rows. Further rows have equal values because their optional comparisons
+differ only by reversals of the kind~\eqref{eq:reverse} or by a reversal of
+the whole order~\cite{Li21}. This leaves $14{,}524$ distinct values.
+Table~\ref{tab:center} lists the rows by the size of the center.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}rrr@{\qquad\qquad}rrr@{}}
+\toprule
+Center $c$ & Rows & Solved here & Center $c$ & Rows & Solved here\\
+\midrule
+$0$ & $3{,}652$ & $55$ & $8$ & $392$ & $330$\\
+$1$ & $2{,}920$ & $249$ & $9$ & $280$ & $239$\\
+$2$ & $2{,}277$ & $499$ & $10$ & $185$ & $153$\\
+$3$ & $1{,}782$ & $639$ & $11$ & $126$ & $96$\\
+$4$ & $1{,}353$ & $667$ & $12$ & $76$ & $51$\\
+$5$ & $1{,}032$ & $625$ & $13$ & $50$ & $29$\\
+$6$ & $756$ & $524$ & $14$ & $26$ & $8$\\
+$7$ & $561$ & $435$ & $15$--$19$ & $29$ & $3$\\
+\bottomrule
+\end{tabular}
+\caption{The $15{,}497$ rows of the table for nineteen free points, up to
+rotation and reflection of the rim, by the number of points in the center.
+The third column counts the rows whose value was not available from smaller
+tables and was computed in the main run. They represent $4{,}362$ distinct
+values.}
+\label{tab:center}
+\end{table}
+
+Many rows need no new computation. If the center is empty and the occupied
+rim classes are separated by empty ones, no optional comparison joins
+different classes, and the row is a product of poset counts. For example,
+three classes of six, six and seven points with empty classes between them
+give $P(6)^2P(7)$. Many other rows can be expressed through the tables for
+seventeen and eighteen free points, which are published with~\cite{Li21},
+by identities of the kind used there. In a preliminary phase we obtained
+$10{,}122$ values in this way. A further $40$ values were expressed through other rows by linear
+relations, described in Section~\ref{sec:relations}. This left $4{,}362$
+values to be computed.
+
+We did not want the result to rest on the preliminary phase. After the
+main run we therefore evaluated the rows of that phase directly as well.
+Of its $10{,}162$ values, $9{,}894$ were recomputed and all agree. The other
+$268$ were not recomputed. In total $14{,}256$ of the $14{,}524$ values have
+at least one direct evaluation.
+
+\subsection{Organizing the evaluation}\label{sec:organization}
+
+The rows differ greatly in difficulty. Most are solved at once from
+problems already stored. A few need a very large number of new problems.
+The time needed for a row cannot be predicted well from its class sizes.
+We organized the run as follows.
+
+\paragraph{Whole rows.}
+Almost all the work for a hard row goes into solving and storing its smaller
+problems, and these are shared by all the decisions at the first deleted
+point. Dividing a row into independent parts, one for each range of first
+decisions, makes every part solve most of the same problems again. We
+therefore treated a row as one unit of work. A row was repeated from the
+beginning if its evaluation was interrupted.
+
+\paragraph{Rows with the same center.}
+Two rows with the same number of points in the center and similar rim sizes
+lead to many identical smaller problems once a few rim points have been
+deleted. We evaluated all rows of one center size in a single run of the
+program, in a fixed order, keeping the store of solved problems from one
+row to the next.
+
+\paragraph{One store for several processes.}
+In the original program each process has its own store. We changed the
+program so that the store can lie in memory shared by all processes
+working at the same time. An entry of the store consists of a key that
+identifies the problem and the value of its count. Two processes may write
+to the same place at the same moment, and a reader could then see a key
+from one problem with a value from another. To exclude this, each key is
+stored combined with a hash of its value. A reader recomputes the hash from
+the value it finds. If the entry is not consistent, it is ignored and the
+problem is solved again. The recurrence and the counting arithmetic of the
+program are untouched. The modified program is derived from the original
+source by a script with fourteen replacements, so the difference can be
+inspected.
+
+\paragraph{Dividing a hard row.}
+Several processes that start the same row do the same work in the same
+order and gain nothing from each other. For the hardest rows we let each
+process take different decisions at the first deleted point, while all of
+them share one store. Each process then benefits from the smaller problems
+that the others have already solved.
+
+\subsection{Linear relations among the rows}\label{sec:relations}
+
+Choose a point $x$ in a poset on $n$ points and record the numbers $p$,
+$q$ and $h$ of points below it, above it and incomparable with it.
+For $h\ge1$, the number of posets with a chosen point of a given type
+$(p,q,h)$ is, up to the factor $h$, a sum of rows with $z_0+z_1=p$ and
+$z_3+z_4=q$, weighted by~\eqref{eq:mult}. The same number can be
+obtained without the table. Deleting $x$ leaves three groups of points with
+optional comparisons between them, a problem of the kind in
+Section~\ref{sec:row} with only three classes. The values of these
+single-point counts for twenty-one points are part of the material
+published with~\cite{Li21}. Each known value gives one linear relation
+among the rows.
+
+The preliminary phase used relations of this kind to express $40$ rows
+through the others. Which rows to eliminate had been
+decided from a rough estimate of their difficulty. In the main run four rows
+turned out to be much harder than all others. They have six points in the
+center and rim sizes $(0,0,0,1,8,4)$, $(0,0,0,1,9,3)$, $(0,0,0,2,8,3)$ and
+$(0,0,1,0,3,9)$. Five of the $40$ eliminated rows, on the other hand, were
+easy. We computed those five directly and solved the relations for the four
+hard rows instead. The exchange is exact, since the relations are linear
+with integer coefficients. Later the four hard rows were also evaluated
+directly, by dividing them as described above, and the two sets of values
+agree.
+
+\subsection{Sums of powers of the ideal count}\label{sec:moments}
+
+The program that evaluates rows can count any family of posets described
+by forced, impossible and optional comparisons. In particular it can
+evaluate the sums~\eqref{eq:moment}. As explained in
+Section~\ref{sec:layers}, $G(m,k)$ is the number of posets on $m+k$ points
+in which $k$ given points are minimal. This is one problem with a class of
+$m$ points carrying an arbitrary order and $k$ further points, each of
+which may lie below any points of the class and is comparable with
+nothing else. To divide the work, we first decide which of two or three
+of the $k$ points lie below each point of the class. This splits the class
+into four or eight parts of prescribed sizes, and each choice of sizes is
+evaluated separately.
+
+In this way we computed three sums that were not known before,
+\begin{equation}\label{eq:newmoments}
+\begin{aligned}
+ G(16,5)&=1955063573960991602774711339914357325810518,\\
+ G(17,4)&=13869711205624124402259626238283707467345806,\\
+ G(18,3)&=86758348640320059303808756290767274534174358 .
+\end{aligned}
+\end{equation}
+They are the three inputs named at the end of~\cite{Ayala20} as missing for
+$P(21)$ in the Ern\'e--Stege formula. Their use as a check is described in
+Section~\ref{sec:validation}.
+
+\section{Validation}\label{sec:validation}
+
+\paragraph{Small cases.}
+For $n\le6$ all posets can be listed. From the list we formed the tables for
+up to four free points by sorting every poset and every ordered
+incomparable pair into its row. The rows are invariant under rotation and
+reflection of the rim. The sums \eqref{eq:a2}--\eqref{eq:a4}
+and~\eqref{eq:a5} reproduce the directly counted $A_2,\ldots,A_5$ for every
+$n\le6$. The construction in the proof of
+Proposition~\ref{prop:bijection} was run on all $46{,}922$ posets on six
+points with a chosen minimal point, and its image is the set of all posets on
+five points with a chosen antichain. Finally, the complete procedure of this
+paper with $n=6$ in place of $21$ gives the seven layers
+$910161$, $2730483$, $2011065$, $448665$, $29043$, $441$, $1$ of the posets
+on seven points. Their sum is $P(7)=6{,}129{,}859$.
+
+\paragraph{Repeated evaluation of rows.}
+The main run recorded $399{,}550$ evaluations of rows, since processes that
+share a store often meet the same row. No two evaluations of the same row
+differ. Of the $4{,}362$
+values computed in the main run, $3{,}279$ were obtained in at least two of
+the four ways described in Section~\ref{sec:organization}: one row in a
+fresh process with its own store, a run over all rows of one center size,
+processes sharing a store, and a divided row. The $9{,}894$ recomputed
+values of the preliminary phase agree with the values that phase had
+derived from smaller tables. To test the shared store itself, $150$ rows
+were evaluated by six processes sharing one small store and taking the rows
+in different orders. All $900$ results equal those of the original program.
+
+\paragraph{Relations.}
+With the four hard rows left out, the relations of
+Section~\ref{sec:relations} determine eleven rows that were also evaluated
+directly, the four hard ones and seven of the others that had been
+eliminated. All eleven predictions are exact. An error in any of the five
+rows used in the exchange would have changed these predictions. The $23$
+relations that involve only rows of the preliminary phase hold as well.
+
+\paragraph{Known sums and the Ern\'e--Stege formula.}
+Evaluated as in Section~\ref{sec:moments}, the program reproduces the
+published values of $G(15,3)$, $G(15,4)$, $G(16,3)$, $G(16,4)$ and
+$G(17,3)$~\cite{Ayala19,Ayala20}. By~\eqref{eq:one}, \eqref{eq:two}
+and~\eqref{eq:peel}, the count $P(n)$ follows from $P(n-1)$ and the sums
+$G(n-k,k)$ for $3\le k\le n$. For $n\le18$ the histograms suffice. With
+$G(16,3)$ the formula gives $P(19)$, and with $G(16,4)$ and $G(17,3)$ it
+gives $P(20)$. With the three new sums~\eqref{eq:newmoments} it gives
+\[
+ P(21)=11143399635303347169354066896516456893675924711 ,
+\]
+the value found by Li~\cite{Li21}. This evaluation uses no table of
+classes and none of the weights of Section~\ref{sec:classes}. $G(18,3)$ was
+computed twice, with the class divided into four parts and into eight, with
+the same result.
+
+\paragraph{Two sets of weights.}
+The totals $A_2(21)$, $A_3(21)$ and $A_4(21)$ were computed from the table
+with the weights~\eqref{eq:a2}--\eqref{eq:a4} and again with the expansion
+over two-level patterns of Section~\ref{sec:five}. The two computations
+agree. They use the rows with different coefficients, so an error in a
+single row would in general affect them differently.
+
+\paragraph{Congruences.}
+A permutation of the labels acts on the set of labeled posets. If the
+permutation has prime order $p$, the number of posets is congruent modulo
+$p$ to the number of posets it fixes. With several disjoint $p$-cycles the
+same argument gives congruences modulo powers of $p$, and the fixed posets
+can be counted from posets on fewer points~\cite{Ayala20}.
+Table~\ref{tab:congruences} lists the predictions for $P(22)$ obtained in
+this way. The first line is the congruence of Tuffal~\cite{Tuffal}, which
+uses only $P(0),\ldots,P(21)$. For the last line, the bijection behind
+\eqref{eq:a4} lets the permutations of $n+1$ labels act on the posets on
+$n$ points~\cite{Li21}. A cycle of length $23$ then acts on the posets on
+twenty-two points. We find that it fixes $1+22\,\sigma$ posets, where
+$\sigma=36$ is the number of sets $A\subseteq\{1,\ldots,22\}$ that contain
+exactly one of $i$ and $23-i$ for every $i$ and contain $i+j$ whenever they
+contain $i$ and $j$ with $i+j<23$. Hence $P(22)\equiv1-36\equiv11\pmod{23}$.
+The same rule gives the correct residues of $P(p-1)$ modulo $p$ for all
+primes $p\le19$. The value of $P(22)$ satisfies every line of the table. The
+moduli combine to $1{,}246{,}721{,}486{,}250{,}240{,}000$, about $1.2\times10^{18}$.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Source & Modulus & Residue of $P(22)$\\
+\midrule
+Signed Stirling transform~\cite{Tuffal} & $22!/11!=28{,}158{,}588{,}057{,}600$ & $6{,}657{,}949{,}296{,}903$\\
+Four disjoint $5$-cycles & $5^4=625$ & $178$\\
+Three disjoint $7$-cycles & $7^3=343$ & $212$\\
+Two disjoint $11$-cycles & $11^2=121$ & $47$\\
+One $23$-cycle on $22+1$ labels & $23$ & $11$\\
+\bottomrule
+\end{tabular}
+\caption{Residues of $P(22)$ predicted from counts on fewer points. None
+of them uses the table of classes.}
+\label{tab:congruences}
+\end{table}
+
+\paragraph{Magnitude.}
+Two inequalities bound $P(n)$ by the two preceding terms. For the lower
+bound, take a poset $R$ on $n-2$ points and two ways of adding one further
+point to it, the first for the point $n-1$ and the second for the point $n$.
+The comparisons of both, closed under transitivity, form a poset on $n$
+points from which $R$ and the two extensions can be recovered. If $R$ has
+$e(R)$ extensions by one point, this gives $P(n)\ge\sum_Re(R)^2$. The
+numbers $e(R)$ add up to $P(n-1)$ over the $P(n-2)$ posets $R$, so the sum
+of their squares is at least $P(n-1)^2/P(n-2)$. For the upper bound, a
+poset on $n$ points is determined by the $n$ posets obtained by deleting one
+point, and each pair of points survives in $n-2$ of them. Shearer's
+inequality~\cite{Shearer} then gives $P(n)^{n-2}\le P(n-1)^n$. For $n=22$,
+\[
+ 5.3\times10^{49}<\frac{P(21)^2}{P(20)}\le P(22)\le P(21)^{11/10}
+   <4.5\times10^{50}.
+\]
+The value found is $7.2\times10^{49}$. Both inequalities hold for every
+earlier term as well.
+
+\paragraph{Final arithmetic.}
+The assembly of the layers from the table uses exact integer and rational
+arithmetic. Every division in~\eqref{eq:four} and~\eqref{eq:peel} is exact,
+and~\eqref{eq:a5} returns an integer. The weights~\eqref{eq:mult} of all
+rows add up to $21\cdot20\cdot7^{19}$, the number of ways to choose the
+ordered pair and a class for each of the other points, which confirms
+that every assignment is covered once. We assembled $P(22)$ in several ways. During the run the result was formed
+from the $4{,}362$ new values with coefficients prepared in advance. Afterwards
+it was formed from the complete table, once with the program that also
+rebuilds $P(6),\ldots,P(21)$ from the smaller tables, and once with the
+separately written verifier that accompanies this paper, which sums the
+explicit layers. The results coincide. The arithmetic of the first assembly
+was also replayed in the proof assistant Lean~4.
+
+\section{Results}\label{sec:results}
+
+Table~\ref{tab:totals} gives the four totals over the posets on twenty-one
+points. Equations~\eqref{eq:one}, \eqref{eq:two}, \eqref{eq:four}
+and~\eqref{eq:peel} turn them into the twenty-two layers of
+Table~\ref{tab:layers}.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Value\\
+\midrule
+$A_2(21)$ & $1340481114650632411351880473765942367576781991230$\\
+$A_3(21)$ & $3394484073670289223752561699961746335372051582150$\\
+$A_4(21)$ & $4564598403359978909204749261424116714764352441035$\\
+$A_5(21)$ & $3573194393750593759594809563380753360982113582419$\\
+\midrule
+$P(22)$ & $71555924581522336649448907874459537213444374743303$\\
+$T(22)$ & $74185407413107857526886872764874547923913665447071$\\
+\bottomrule
+\end{tabular}
+\caption{The numbers of ways to choose a poset on twenty-one labeled points
+together with two, three, four or five pairwise incomparable points, the
+number of labeled posets on twenty-two points (\texttt{A001035}), and the
+number of labeled topologies on twenty-two points (\texttt{A000798}). Both
+twenty-two-point counts have $50$ decimal digits.}
+\label{tab:totals}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}rr@{}}
+\toprule
+Minimal points $k$ & $L(22,k)$\\
+\midrule
+$1$ & $245154791976673637725789471723362051660870343642$\\
+$2$ & $2574125315755073196120789453095301542439138608241$\\
+$3$ & $9830194840771304349913790140950244028896401269020$\\
+$4$ & $18669662405186590730639089349789604844546283701825$\\
+$5$ & $20084232974783907200500896750266113544963150740554$\\
+$6$ & $13101712777085510451847635065729428990267749802203$\\
+$7$ & $5377324611065398663818802205153665171159624538832$\\
+$8$ & $1410954025809150258372116861956340973862906695150$\\
+$9$ & $236243137341034228315635995365421817524632726820$\\
+$10$ & $24719795458936661120517709916985361932711828986$\\
+$11$ & $1545612772953497093069008559386850367501741096$\\
+$12$ & $53389371021308414934134012006175790153542290$\\
+$13$ & $898001446862492455323136048855950214186820$\\
+$14$ & $6129601578077475340405941281965501796070$\\
+$15$ & $13725679584609448401418352272243461072$\\
+$16$ & $8344211224800316010961656460299295$\\
+$17$ & $1200039734159919947617169184954$\\
+$18$ & $37081294594664406374899765$\\
+$19$ & $227741540568127713820$\\
+$20$ & $255597111525525$\\
+$21$ & $46137322$\\
+$22$ & $1$\\
+\bottomrule
+\end{tabular}
+\caption{The number of labeled posets on twenty-two points with exactly $k$
+minimal points. Rows $1$ and $2$ are multiples of $P(21)$. Rows $3$ to $6$
+come from the table of classes, and rows $7$ to $22$ from the posets on at
+most fifteen points. The column adds up to $P(22)$.}
+\label{tab:layers}
+\end{table}
+
+The most common number of minimal points is five. The layers with three
+to six minimal points, which are the ones computed here, contain
+$86$ percent of all posets on twenty-two points. The two layers that
+depend only on $P(21)$ contain $3.9$ percent.
+
+For example, the row $k=6$ of Table~\ref{tab:layers} is
+$\tfrac{22}{6}A_5(21)$. The alternative through~\eqref{eq:peel} would give
+the same number as
+$\binom{22}{6}G(16,6)-\sum_{j\ge7}\binom j6L(22,j)$. Solving for the unknown
+sum, the tables imply
+\[
+ G(16,6)=1555362238304203069167143692475970279252567058 .
+\]
+A direct evaluation of this sum, as in Section~\ref{sec:moments}, would
+check the new expansion~\eqref{eq:a5} at full size.
+
+In the Stirling transform~\eqref{eq:stirling} for $T(22)$, the term with
+twenty-two blocks is $P(22)$. The partitions into at most twenty-one blocks
+add
+\[
+ \sum_{k=0}^{21}S(22,k)P(k)=\topoffset .
+\]
+These are the topologies in which at least two of the twenty-two points
+belong to exactly the same open sets.
+
+\section{Concluding remarks}
+
+Counting by minimal points divides the posets on $n$ points into layers of
+very different kinds. The thin layers with many minimal points come from
+small posets and their ideals. The thick layers in the middle come from
+antichains in posets on $n-1$ points. At twenty-two points the boundary
+between the two kinds lies between six and seven minimal points, because
+the ideal counts are known through fifteen points. The expansion of
+Section~\ref{sec:five} moved the antichain side up by one layer without a
+new table.
+
+For twenty-three points the same division leaves the layers with three to
+seven minimal points, that is, antichains of two to six points in posets on
+twenty-two points. The table would have twenty free points. For six points
+the two-level patterns can have three points on their smaller side, so
+terms attached to triples of pairwise incomparable points appear, and a
+table indexed by pairs no longer suffices. The alternative is the sum
+$G(16,7)$ over the posets on sixteen points.
+
+\section*{Data availability}
+The repository at \url{https://github.com/Rafael-Ayala/posets-and-topologies-22}
+contains the complete table \path{data/W22.tsv} with the origin of every
+value, and the Python verifier \path{scripts/verify_table.py}, which
+rebuilds Tables~\ref{tab:totals} and~\ref{tab:layers} from the table. The
+script \path{scripts/erne_stege.py} rebuilds $P(4),\ldots,P(21)$ from the
+sums~\eqref{eq:moment}, and \path{scripts/verify_congruences.py} derives
+Table~\ref{tab:congruences}. The programs \path{src/reference_small.py} and
+\path{src/worked_examples.py} repeat the small cases and the examples of
+this paper from lists of posets. The changes to the row program
+of~\cite{Li21} are given as a script that is applied to its published
+source. The histograms and the earlier sums come from the repository for our
+nineteen-point computation~\cite{data19}.
+
+
+\begingroup
+\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2pt}
+\raggedright
+\bibitem{ErneStege}
+M.~Ern\'e and K.~Stege, \emph{Counting finite posets and topologies},
+Order \textbf{8} (1991), 247--265.
+\bibitem{HeitzigReinhold}
+J.~Heitzig and J.~Reinhold, \emph{The number of unlabeled orders on fourteen
+elements}, Order \textbf{17} (2000), 333--341.
+\bibitem{BrinkmannMcKay}
+G.~Brinkmann and B.~D.~McKay, \emph{Posets on up to 16 points}, Order
+\textbf{19} (2002), 147--179.
+\bibitem{Ayala19}
+R.~Ayala, \emph{The number of labeled partial orders and topologies on 19
+points}, 2026, \href{https://arxiv.org/abs/2606.31526}{arXiv:2606.31526}.
+\bibitem{data19}
+R.~Ayala, \emph{Posets and topologies on 19 points}, code and data, 2026,
+\url{https://github.com/Rafael-Ayala/posets-and-topologies-19}.
+\bibitem{Ayala20}
+R.~Ayala, \emph{The number of labeled partial orders and topologies on 20
+points}, 2026, \href{https://arxiv.org/abs/2612.07927}{arXiv:2612.07927}.
+\bibitem{Jo20}
+S.~Jo, \emph{The number of labeled partial orders and topologies on 20 points},
+alphaXiv, 2026,
+\href{https://doi.org/10.83249/148k-cv33}{doi:10.83249/148k-cv33}.
+\bibitem{Li21}
+L.~Li, \emph{Labeled posets and topologies on 21 points}, code, proofs and
+tables, 2026, \url{https://github.com/LimLi0930/posets-and-topologies-21}.
+\bibitem{Tuffal}
+G.~Tuffal, \emph{Congruences modulo $p^e$ des nombres $P(i,j,n)$ et
+$P'(i,j,n)$ et automorphismes des ordres sans jumeaux}, Zenodo, 2026,
+\href{https://doi.org/10.5281/zenodo.24496521}{doi:10.5281/zenodo.24496521}.
+\bibitem{Shearer}
+F.~R.~K.~Chung, R.~L.~Graham, P.~Frankl and J.~B.~Shearer, \emph{Some
+intersection theorems for ordered sets and graphs}, J.~Combin.\ Theory
+Ser.~A \textbf{43} (1986), 23--37.
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+\url{https://oeis.org}, entries \texttt{A001035} and \texttt{A000798}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,60 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  pt/.style={circle,fill=black,inner sep=1.7pt},
+  mn/.style={circle,draw=black,fill=orange!80,inner sep=2.2pt},
+  gone/.style={circle,draw=black,fill=white,inner sep=2.2pt},
+  rel/.style={->,thick,shorten >=1.5pt,shorten <=1.5pt},
+  cross/.style={->,thick,blue!70!black,shorten >=1.5pt,shorten <=1.5pt},
+  title/.style={font=\small\itshape}, lab/.style={font=\scriptsize},
+  every label/.style={font=\scriptsize,label distance=0pt}]
+  % R
+  \begin{scope}
+    \node[title] at (1.0,2.75) {$R$};
+    \node[mn,label=below:$x$] (x) at (0,0) {};
+    \node[mn,label=below:$a$] (a) at (1,0) {};
+    \node[mn,label=below:$b$] (b) at (2,0) {};
+    \node[pt,label=above:$c$] (c) at (0.5,1.3) {};
+    \node[pt,label=above:$d$] (d) at (2,1.3) {};
+    \draw[rel] (x)--(c); \draw[rel] (a)--(c); \draw[rel] (b)--(d);
+    \node[lab,align=center] at (1.0,-1.0) {minimal points $x,a,b$};
+  \end{scope}
+  \draw[->,thick] (2.9,0.8)--(4.0,0.8) node[midway,above,font=\scriptsize] {delete $x$};
+  % Q with the cut
+  \begin{scope}[shift={(5.0,0)}]
+    \node[title] at (1.0,2.75) {$Q$};
+    \node[mn,label=below:$a$] (a) at (0.4,0) {};
+    \node[mn,label=below:$b$] (b) at (1.4,0) {};
+    \node[pt,label=right:$d$] (d) at (1.4,0.9) {};
+    \node[pt,label=above:$c$] (c) at (0.4,2.0) {};
+    \draw[rel] (b)--(d);
+    \draw[cross] (a)--(c);
+    \draw[dashed,gray] (-0.35,1.45)--(2.25,1.45);
+    \node[lab,anchor=west] at (2.3,0.45) {$I$};
+    \node[lab,anchor=west] at (2.3,2.0) {$U$};
+    \node[lab,align=center] at (1.0,-1.0) {$U=\{c\}$ was above $x$};
+  \end{scope}
+  \draw[->,thick] (8.3,0.8)--(9.7,0.8) node[midway,above,font=\scriptsize,align=center] {reverse the cut};
+  % Q*
+  \begin{scope}[shift={(10.7,0)}]
+    \node[title] at (1.0,2.75) {$Q^*$};
+    \node[pt,label=below:$c$] (c) at (1.4,-0.1) {};
+    \node[mn,label=right:$b$] (b) at (1.4,1.0) {};
+    \node[pt,label=right:$d$] (d) at (1.4,2.0) {};
+    \node[mn,label=below:$a$] (a) at (0.2,1.0) {};
+    \draw[cross] (c)--(b);
+    \draw[rel] (b)--(d);
+    \node[lab,align=center] at (1.0,-1.0) {$a$ and $b$ incomparable};
+  \end{scope}
+\end{tikzpicture}
+\caption{The construction in the proof of Proposition~\ref{prop:bijection}
+with $S=\{a,b\}$. In $R$ the minimal points are $x$, $a$ and $b$. Deleting
+$x$ leaves $Q$, in which the points not above $x$ form the ideal
+$I=\{a,b,d\}$ with minimal points $a,b$. Across the cut the only comparison
+of $Q$ is $a<c$, drawn in blue. Reversing the cut makes $c$ lie below the
+points of $I$ that were not below it, namely $b$ and $d$, and removes the
+comparison with $a$. In $Q^*$ the points $a$ and $b$ are no longer minimal,
+but they are still incomparable, and the points above or equal to one of
+them are again $a,b,d$.}
+\label{fig:bijection}
+\end{figure}

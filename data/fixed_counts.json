@@ -1,0 +1,14 @@
+{
+  "22 points, 3 cycles of length 5": {
+    "value": "1892197713615213",
+    "origin": "Sum over the labeled posets on ten points of the decorations of three marked points. Computed from the 2,567,284 unlabeled posets on ten points with their numbers of labelings; too large to repeat by listing labeled posets."
+  },
+  "20 points, 3 cycles of length 5": {
+    "value": "153594526449",
+    "origin": "The same sum over the posets on eight points, from the verification of the 20-point count (posets-and-topologies-20, scripts/verify_congruences.py)."
+  },
+  "20 points, 4 cycles of length 5": {
+    "value": "42967959",
+    "origin": "From the verification of the 20-point count. The script recomputes it by listing the posets on four points."
+  }
+}

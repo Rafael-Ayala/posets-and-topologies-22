@@ -1,0 +1,71 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  lo/.style={circle,draw=black,fill=orange!80,inner sep=2.0pt},
+  up/.style={circle,fill=black,inner sep=1.7pt},
+  rel/.style={->,semithick,shorten >=1.2pt,shorten <=1.2pt},
+  title/.style={font=\small\itshape}, lab/.style={font=\scriptsize}]
+  \node[title,anchor=west] at (-0.4,2.1) {one lower point};
+  \foreach \i/\n/\sg in {0/1/-,1/2/+,2/3/-,3/4/+} {
+    \begin{scope}[shift={(\i*1.75,0)}]
+      \node[lo] (a) at (0.5,0) {};
+      \foreach \j in {1,...,\n} {
+        \node[up] (u\j) at ({0.5+0.38*(\j-(\n+1)/2)},1.1) {};
+        \draw[rel] (a)--(u\j);}
+      \node[lab] at (0.5,-0.45) {$\sg$};
+    \end{scope}}
+  \node[title,anchor=west] at (7.4,2.1) {one upper point};
+  \foreach \i/\n/\sg in {0/2/+,1/3/-,2/4/+} {
+    \begin{scope}[shift={(7.6+\i*1.75,0)}]
+      \node[up] (a) at (0.5,1.1) {};
+      \foreach \j in {1,...,\n} {
+        \node[lo] (l\j) at ({0.5+0.38*(\j-(\n+1)/2)},0) {};
+        \draw[rel] (l\j)--(a);}
+      \node[lab] at (0.5,-0.45) {$\sg$};
+    \end{scope}}
+  \begin{scope}[shift={(0,-3.4)}]
+    \node[title,anchor=west] at (-0.4,2.1) {two lower points};
+    \begin{scope}[shift={(0,0)}]
+      \node[lo] (a) at (0,0) {}; \node[lo] (b) at (0.8,0) {};
+      \node[up] (c) at (0,1.1) {}; \node[up] (d) at (0.8,1.1) {};
+      \draw[rel] (a)--(c); \draw[rel] (b)--(d);
+      \node[lab] at (0.4,-0.45) {$+$};
+    \end{scope}
+    \begin{scope}[shift={(1.9,0)}]
+      \node[lo] (a) at (0,0) {}; \node[lo] (b) at (0.8,0) {};
+      \node[up] (c) at (0,1.1) {}; \node[up] (d) at (0.8,1.1) {};
+      \draw[rel] (a)--(c); \draw[rel] (b)--(d); \draw[rel] (a)--(d);
+      \node[lab] at (0.4,-0.45) {$-$};
+    \end{scope}
+    \begin{scope}[shift={(3.8,0)}]
+      \node[lo] (a) at (0,0) {}; \node[lo] (b) at (0.8,0) {};
+      \node[up] (c) at (0,1.1) {}; \node[up] (d) at (0.8,1.1) {};
+      \draw[rel] (a)--(c); \draw[rel] (b)--(d); \draw[rel] (a)--(d); \draw[rel] (b)--(c);
+      \node[lab] at (0.4,-0.45) {$+$};
+    \end{scope}
+    \begin{scope}[shift={(5.7,0)}]
+      \node[lo] (a) at (0.2,0) {}; \node[lo] (b) at (1.0,0) {};
+      \node[up] (c) at (-0.2,1.1) {}; \node[up] (d) at (0.6,1.1) {}; \node[up] (e) at (1.4,1.1) {};
+      \draw[rel] (a)--(c); \draw[rel] (a)--(d); \draw[rel] (b)--(d); \draw[rel] (b)--(e);
+      \node[lab] at (0.6,-0.45) {$+$};
+    \end{scope}
+    \node[lab] at (7.9,0.55) {$\cdots$};
+    \node[title,anchor=west] at (9.0,2.1) {two upper points};
+    \begin{scope}[shift={(9.8,0)}]
+      \node[up] (a) at (0.2,1.1) {}; \node[up] (b) at (1.0,1.1) {};
+      \node[lo] (c) at (-0.2,0) {}; \node[lo] (d) at (0.6,0) {}; \node[lo] (e) at (1.4,0) {};
+      \draw[rel] (c)--(a); \draw[rel] (d)--(a); \draw[rel] (d)--(b); \draw[rel] (e)--(b);
+      \node[lab] at (0.6,-0.45) {$+$};
+    \end{scope}
+    \node[lab] at (12.0,0.55) {$\cdots$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Two-level patterns. Each arrow is a comparison of the poset,
+pointing upwards. Orange points are lower points and black points are upper
+points, and no point is both. The sign under a pattern is $+$ for an even
+number of arrows and $-$ for an odd number. A pattern inside a set of five points has at most
+five points, so one of its two sides has at most two. In the first row
+this side is a single point. In the second row it is a pair, joined to two
+or three points on the other side in every way that uses all the points.}
+\label{fig:patterns}
+\end{figure}

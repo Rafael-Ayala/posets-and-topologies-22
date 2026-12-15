@@ -1,0 +1,45 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  cls/.style={circle,draw=black,fill=blue!12,minimum size=1.02cm,inner sep=0pt,font=\small},
+  ctr/.style={circle,draw=black,fill=orange!55,minimum size=1.02cm,inner sep=0pt,font=\small},
+  opt/.style={->,thick,shorten >=2pt,shorten <=2pt},
+  lab/.style={font=\scriptsize,align=center}]
+  \node[ctr] (c) at (0,0) {$c$};
+  \node[cls] (z0) at (270:2.6) {$z_0$};
+  \node[cls] (z1) at (210:2.6) {$z_1$};
+  \node[cls] (z2) at (150:2.6) {$z_2$};
+  \node[cls] (z3) at (90:2.6) {$z_3$};
+  \node[cls] (z4) at (30:2.6) {$z_4$};
+  \node[cls] (z5) at (330:2.6) {$z_5$};
+  \draw[opt] (z0)--(z1); \draw[opt] (z1)--(z2); \draw[opt] (z2)--(z3);
+  \draw[opt] (z0)--(z5); \draw[opt] (z5)--(z4); \draw[opt] (z4)--(z3);
+  \draw[opt] (z0)--(c); \draw[opt] (z1)--(c); \draw[opt] (z5)--(c);
+  \draw[opt] (c)--(z2); \draw[opt] (c)--(z3); \draw[opt] (c)--(z4);
+  \node[lab] at (270:3.55) {below both};
+  \node[lab,anchor=east] at (-3.0,-1.3) {below $x$ only};
+  \node[lab,anchor=east] at (-3.0,1.3) {above $y$ only};
+  \node[lab] at (90:3.55) {above both};
+  \node[lab,anchor=west] at (3.0,1.3) {above $x$ only};
+  \node[lab,anchor=west] at (3.0,-1.3) {below $y$ only};
+  \begin{scope}[shift={(5.9,0.6)}]
+    \node[font=\small\itshape,anchor=west] at (-0.2,1.9) {points in two different classes};
+    \draw[opt] (0,1.2)--(0.8,1.2);
+    \node[lab,anchor=west] at (0.9,1.2) {optional, pointing upwards};
+    \node[lab,anchor=west] at (-0.2,0.5) {forced: $z_0$--$z_2$, $z_0$--$z_3$, $z_0$--$z_4$,};
+    \node[lab,anchor=west] at (-0.2,0.1) {$z_1$--$z_3$, $z_1$--$z_4$, $z_5$--$z_2$, $z_5$--$z_3$};
+    \node[lab,anchor=west] at (-0.2,-0.6) {impossible: $z_1$--$z_5$, $z_2$--$z_4$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The seven classes of a point with respect to an ordered pair
+$(x,y)$ of incomparable points. The center $c$ holds the points
+incomparable with both. An arrow from one class to another means that a
+point of the first may lie below a point of the second, but need not.
+Each rim class is joined in this way to its two neighbors and to the
+center. The three classes at the bottom contain the points below $x$ or
+$y$, the three at the top the points above $x$ or $y$. A point below $x$ only and a
+point below $y$ only can never be compared, and the same holds above.
+All other pairs of rim classes are forced to be comparable through $x$ or
+$y$.}
+\label{fig:wheel}
+\end{figure}
